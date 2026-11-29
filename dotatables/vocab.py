@@ -104,8 +104,10 @@ def read(d: str | Path) -> str | None:
     return json.loads(p.read_text())["hash"] if p.exists() else None
 
 
-def check(got: str | None, what: str) -> str:
+def check(got: str | dict | None, what: str) -> str:
     """Raise ValueError unless `got` matches this package's vocab_hash()."""
+    if isinstance(got, dict):
+        got = hashlib.md5(json.dumps(got, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     if got != vocab_hash():
         raise ValueError(f"{what}: vocab hash {got} is not this package's {vocab_hash()}: the ids would point at other "
                          "names (rebuild or convert with matching vocabularies)")
