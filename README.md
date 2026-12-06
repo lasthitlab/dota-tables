@@ -20,9 +20,11 @@ standard library with zero third-party runtime dependencies.
 | Patch | Server builds | KV set (`builds/`) | Map (`maps/`) |
 |---|---|---|---|
 | 7.42 | 6980–6993 | A (`6987`) | `7fc24ff13fcbe684` |
-| 7.42a | 6995–6997 | B (`6997`) | `7fc24ff13fcbe684` |
+| 7.42a | 6995–6999 | B (`6997`) | `7fc24ff13fcbe684` |
+| 7.42a (Dark Carnival) | 7001–7005 | C (`7010`) | `7fc24ff13fcbe684` |
+| 7.42a (Dark Carnival) | 7006–7010 | C (`7010`) | `bb596a9cfe0ccd13` |
 
-Both 7.42 and 7.42a ship the same `dota.vpk` (`7fc24ff1...`).
+Builds 6980–6999 and 7001–7005 share the 2394-tree map (`7fc24ff1...`); builds 7006–7010 ship `bb596a9c...` (2396 trees).
 
 ## Usage
 

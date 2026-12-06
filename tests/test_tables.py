@@ -26,7 +26,8 @@ class TablesTest(unittest.TestCase):
     def test_sources_md5(self):
         text = (TABLES / "SOURCES.md").read_text()
         builds = sorted(p.name for p in (TABLES / "builds").iterdir())
-        rows = {m[0]: m[1:] for m in re.findall(r"^\| `(\w+\.json)` \| `([0-9a-f]{32})` \| `([0-9a-f]{32})` \|$", text, re.M)}
+        cols = " \\| ".join(["`([0-9a-f]{32})`"] * len(builds))
+        rows = {m[0]: m[1:] for m in re.findall(rf"^\| `(\w+\.json)` \| {cols} \|$", text, re.M)}
         files = sorted(p.name for p in (TABLES / "builds" / builds[0]).iterdir())
         self.assertEqual(sorted(rows), files)
         for f, sums in rows.items():
@@ -41,8 +42,12 @@ class TablesTest(unittest.TestCase):
         self.assertEqual(vocab.hero_key("SandKing"), "sand_king")
         self.assertEqual(vocab.kv_set(6987), "A")
         self.assertEqual(vocab.kv_set(6997), "B")
-        with self.assertRaises(ValueError):
-            vocab.kv_set(6994)
+        self.assertEqual(vocab.kv_set(6999), "B")
+        self.assertEqual(vocab.kv_set(7001), "C")
+        self.assertEqual(vocab.kv_set(7010), "C")
+        for b in (6994, 7000, 7011):
+            with self.assertRaises(ValueError):
+                vocab.kv_set(b)
         self.assertIn("towers", vocab.game("A"))
         self.assertIn("hero", vocab.unit_attack("B"))
 

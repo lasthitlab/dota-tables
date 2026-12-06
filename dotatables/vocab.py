@@ -36,9 +36,10 @@ EFFECTS = {
     "item_bottle": "modifier_bottle_regeneration",
 }
 
-# static KV set of a game build: 6980-6993 (7.42) -> set A (6987), 6995-6997 (7.42a) -> set B (6997)
-KVS = (("A", 6980, 6993), ("B", 6995, 6997))
-KV_BUILD = {"A": "6987", "B": "6997"}
+# static KV set of a game build: 6980-6993 (7.42) -> set A (6987), 6995-6999 (7.42a) -> set B (6997),
+# 7001-7010 (7.42a + Dark Carnival) -> set C (7010)
+KVS = (("A", 6980, 6993), ("B", 6995, 6999), ("C", 7001, 7010))
+KV_BUILD = {"A": "6987", "B": "6997", "C": "7010"}
 CREEP_ROW = {"m": "melee", "r": "ranged", "s": "siege"}
 
 _MODS: list = []

@@ -12,13 +12,16 @@ class MapsTest(unittest.TestCase):
     def test_map_by_build(self):
         old_fow, old_g = os.environ.pop("DOTAPARSE_FOW", None), os.environ.pop("DOTAPARSE_GROUND", None)
         try:
-            self.assertEqual({maps.map_id(b) for b in (6980, 6984, 6986, 6987, 6992, 6993, 6995, 6997)},
+            self.assertEqual({maps.map_id(b) for b in (6980, 6984, 6986, 6987, 6992, 6993, 6995, 6997, 6999, 7001, 7005)},
                              {"7fc24ff13fcbe684"})
-            for b in (6957, 6979, 6994, 6998):
+            self.assertEqual({maps.map_id(b) for b in (7006, 7008, 7010)}, {"bb596a9cfe0ccd13"})
+            for b in (6957, 6979, 6994, 7000, 7011):
                 with self.assertRaises(ValueError):
                     maps.map_id(b)
             self.assertTrue(maps.fow_file(6992).endswith("maps/7fc24ff13fcbe684/fow.bin.gz"))
             self.assertTrue(maps.ground_file(6997).endswith("maps/7fc24ff13fcbe684/ground.json.gz"))
+            self.assertTrue(maps.fow_file(7010).endswith("maps/bb596a9cfe0ccd13/fow.bin.gz"))
+            self.assertTrue(maps.ground_file(7006).endswith("maps/bb596a9cfe0ccd13/ground.json.gz"))
             with self.assertRaises(RuntimeError):
                 maps.ground_file(None)
             os.environ["DOTAPARSE_FOW"] = "/x/fow.bin"

@@ -31,7 +31,8 @@ pinned commit per build. The files read are `npc_abilities.txt`, `npc_units.txt`
 | KV set | build | GameTracking-Dota2 commit | note |
 |---|---|---|---|
 | A | 6987 | `187933a057569d5d04fca9778b3ea68abea53b4f` | the latest npc change at or before 6987 (no npc file changed between 6979 and 6995) |
-| B | 6997 | `779b862944daee39901a2a656867668eab44dc43` | |
+| B | 6997 | `779b862944daee39901a2a656867668eab44dc43` | no npc file changed in 6998–6999 |
+| C | 7010 | `339707f3ca903ad033caa4aa2775e3180686802e` | 7001–7010 (7.42a + Dark Carnival: `dark_seer_wall_of_replica` cooldown 100→80) |
 
 | file | content |
 |---|---|
@@ -61,13 +62,13 @@ Not from the game files: the clock's periods (`dotabc.consts` `WAVE_PERIOD` 30 s
 
 md5 of the generated files:
 
-| file | 6987 | 6997 |
-|---|---|---|
-| `abilities.json` | `f6d67cd199da8ca5dbaccca5a28ddddb` | `a380286da4533db3aab7b4d56178823c` |
-| `units.json` | `a2a3aaacdef9da58ca1d64f28e92cda2` | `94955b5afff90bbb6215731279a7ef9a` |
-| `items.json` | `106da76a915d93e0a1f2296df9a400ea` | `8aa85254b87bbe7a96253de8a79575d7` |
-| `cast_points.json` | `0d3525ec46a3632ef0466607c1128199` | `026c6b54b115651884ec9d45bf3bd2c3` |
-| `game.json` | `f5feb1c921cabeb1aa7c9325149de66e` | `29cbad83ca2b166487d85597992d93a9` |
+| file | 6987 | 6997 | 7010 |
+|---|---|---|---|
+| `abilities.json` | `f6d67cd199da8ca5dbaccca5a28ddddb` | `a380286da4533db3aab7b4d56178823c` | `801e88d0f7c351423034682a0e170faa` |
+| `units.json` | `a2a3aaacdef9da58ca1d64f28e92cda2` | `94955b5afff90bbb6215731279a7ef9a` | `709d4b2869a0e906ac60f6830f84a3a5` |
+| `items.json` | `106da76a915d93e0a1f2296df9a400ea` | `8aa85254b87bbe7a96253de8a79575d7` | `4af3af7a76e910f6d2c90f9efbcbc9a1` |
+| `cast_points.json` | `0d3525ec46a3632ef0466607c1128199` | `026c6b54b115651884ec9d45bf3bd2c3` | `907422fad6e4293dc241d774c4998fcf` |
+| `game.json` | `f5feb1c921cabeb1aa7c9325149de66e` | `29cbad83ca2b166487d85597992d93a9` | `c5732af3cea6ac1bf17f5c98faf16c02` |
 
 To regenerate (fetches the pinned files into `~/.cache/dotabc/npc`, or `$DOTABC_NPC_CACHE`, once):
 

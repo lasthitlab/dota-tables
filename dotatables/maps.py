@@ -13,8 +13,14 @@ import struct
 from pathlib import Path
 
 DIR = Path(__file__).resolve().parent / "maps"
-# Patch 7.42 (builds 6980-6993) and 7.42a (builds 6995-6997) share the same dota.vpk (sha256 7fc24ff1...).
-MAPS = (("7fc24ff13fcbe684", 6980, 6993), ("7fc24ff13fcbe684", 6995, 6997))
+# Patch 7.42 (6980-6993), 7.42a (6995-6999), and 7001-7005 (by replay tree-bit evidence: 2394 trees) use
+# dota.vpk 7fc24ff1...; 7006-7010 use dota.vpk bb596a9c... (2396 trees, bit 348+ shifted).
+MAPS = (
+    ("7fc24ff13fcbe684", 6980, 6993),
+    ("7fc24ff13fcbe684", 6995, 6999),
+    ("7fc24ff13fcbe684", 7001, 7005),
+    ("bb596a9cfe0ccd13", 7006, 7010),
+)
 FOW, GROUND = "fow.bin.gz", "ground.json.gz"
 
 
