@@ -1,0 +1,83 @@
+name: Check Dota 2 builds
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # daily at 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  check-builds:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check GameTracking-Dota2 for new builds
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/check_new_builds.py --json-out /tmp/build_report.json
+          python - <<'EOF'
+          import json, os
+          r = json.load(open("/tmp/build_report.json"))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"status={r['status']}\n")
+              f.write(f"latest_build={r['latest_build']}\n")
+              f.write(f"map_changed={str(r['map_changed']).lower()}\n")
+          EOF
+
+      - name: Download dota.vpk & Source2Viewer-CLI (only when map changed)
+        if: steps.check.outputs.map_changed == 'true'
+        run: |
+          pip install -q numpy
+          mkdir -p /tmp/tools
+          # DepotDownloader (Linux x64) to fetch only game/dota/maps/dota.vpk anonymously from depot 373301
+          DD_URL=$(curl -sL https://api.github.com/repos/SteamRE/DepotDownloader/releases/latest \
+            | python -c "import sys,json; print(next(a['browser_download_url'] for a in json.load(sys.stdin)['assets'] if 'linux-x64' in a['name']))")
+          curl -sL "$DD_URL" -o /tmp/tools/dd.zip
+          unzip -q /tmp/tools/dd.zip -d /tmp/tools/dd
+          chmod +x /tmp/tools/dd/DepotDownloader
+          echo "game/dota/maps/dota.vpk" > /tmp/tools/filelist.txt
+          /tmp/tools/dd/DepotDownloader -app 570 -depot 373301 -filelist /tmp/tools/filelist.txt -dir /tmp/tools/dota
+
+          # Source2Viewer-CLI (Linux x64)
+          VRF_URL=$(curl -sL https://api.github.com/repos/ValveResourceFormat/ValveResourceFormat/releases/latest \
+            | python -c "import sys,json; print(next(a['browser_download_url'] for a in json.load(sys.stdin)['assets'] if 'cli-linux-x64' in a['name'].lower()))")
+          curl -sL "$VRF_URL" -o /tmp/tools/vrf.zip
+          unzip -q /tmp/tools/vrf.zip -d /tmp/tools/vrf
+          chmod +x /tmp/tools/vrf/Source2Viewer-CLI
+
+      - name: Apply update
+        if: steps.check.outputs.status != 'UP_TO_DATE'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          EXTRA=""
+          if [ "${{ steps.check.outputs.map_changed }}" = "true" ]; then
+            EXTRA="--vpk /tmp/tools/dota/game/dota/maps/dota.vpk --vrf /tmp/tools/vrf/Source2Viewer-CLI"
+          fi
+          python scripts/check_new_builds.py --apply $EXTRA --md-out /tmp/pr_body.md
+
+      - name: Run unit tests
+        if: steps.check.outputs.status != 'UP_TO_DATE'
+        run: python -m unittest discover -s tests -v
+
+      - name: Create Pull Request
+        if: steps.check.outputs.status != 'UP_TO_DATE'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: auto/build-${{ steps.check.outputs.latest_build }}
+          commit-message: "Update tables for Dota 2 build ${{ steps.check.outputs.latest_build }}"
+          title: "Update tables for Dota 2 build ${{ steps.check.outputs.latest_build }} (${{ steps.check.outputs.status }})"
+          body-path: /tmp/pr_body.md
