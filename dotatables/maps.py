@@ -13,13 +13,12 @@ import struct
 from pathlib import Path
 
 DIR = Path(__file__).resolve().parent / "maps"
-# Patch 7.42 (6980-6993), 7.42a (6995-6999), and 7001-7005 (by replay tree-bit evidence: 2394 trees) use
-# dota.vpk 7fc24ff1...; 7006-7010 use dota.vpk bb596a9c... (2396 trees, bit 348+ shifted).
+# (map id = dota.vpk hash prefix, first build, last build)
 MAPS = (
-    ("7fc24ff13fcbe684", 6980, 6993),
-    ("7fc24ff13fcbe684", 6995, 6999),
-    ("7fc24ff13fcbe684", 7001, 7005),
-    ("bb596a9cfe0ccd13", 7006, 7011),
+    ("7fc24ff13fcbe684", 6980, 6993),  # 7.42, 2394 trees
+    ("7fc24ff13fcbe684", 6995, 6999),  # 7.42a
+    ("7fc24ff13fcbe684", 7001, 7005),  # Dark Carnival, by replay tree-bit evidence
+    ("bb596a9cfe0ccd13", 7006, 7011),  # Dark Carnival, 2396 trees (bit 348+ shifted)
 )
 FOW, GROUND = "fow.bin.gz", "ground.json.gz"
 
