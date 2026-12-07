@@ -19,7 +19,7 @@ MAPS = (
     ("7fc24ff13fcbe684", 6980, 6993),
     ("7fc24ff13fcbe684", 6995, 6999),
     ("7fc24ff13fcbe684", 7001, 7005),
-    ("bb596a9cfe0ccd13", 7006, 7010),
+    ("bb596a9cfe0ccd13", 7006, 7011),
 )
 FOW, GROUND = "fow.bin.gz", "ground.json.gz"
 
