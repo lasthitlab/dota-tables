@@ -15,7 +15,8 @@ class MapsTest(unittest.TestCase):
             self.assertEqual({maps.map_id(b) for b in (6980, 6984, 6986, 6987, 6992, 6993, 6995, 6997, 6999, 7001, 7005)},
                              {"7fc24ff13fcbe684"})
             self.assertEqual({maps.map_id(b) for b in (7006, 7008, 7010)}, {"bb596a9cfe0ccd13"})
-            for b in (6957, 6979, 6994, 7000, 7011):
+            next_build = max(hi for _, _, hi in maps.MAPS) + 1  # first build past the shipped range
+            for b in (6957, 6979, 6994, 7000, next_build):
                 with self.assertRaises(ValueError):
                     maps.map_id(b)
             self.assertTrue(maps.fow_file(6992).endswith("maps/7fc24ff13fcbe684/fow.bin.gz"))
