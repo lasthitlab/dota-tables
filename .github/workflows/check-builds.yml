@@ -50,10 +50,9 @@ jobs:
           (cd /tmp/tools/node && npm install --silent --no-audit --no-fund steam-user@5.3.0)
           node /tmp/tools/node/fetch_vpk.mjs /tmp/tools/dota/game/dota/maps/dota.vpk
 
-          # Source2Viewer-CLI (Linux x64)
-          VRF_URL=$(curl -sL https://api.github.com/repos/ValveResourceFormat/ValveResourceFormat/releases/latest \
-            | python -c "import sys,json; print(next(a['browser_download_url'] for a in json.load(sys.stdin)['assets'] if 'cli-linux-x64' in a['name'].lower()))")
-          curl -sL "$VRF_URL" -o /tmp/tools/vrf.zip
+          # Source2Viewer-CLI (Linux x64), pinned: the shipped map data was extracted with 20.1, and 21.x writes the
+          # entity lump differently (no rune spawner runeposition)
+          curl -sfL https://github.com/ValveResourceFormat/ValveResourceFormat/releases/download/20.1/cli-linux-x64.zip -o /tmp/tools/vrf.zip
           unzip -q /tmp/tools/vrf.zip -d /tmp/tools/vrf
           chmod +x /tmp/tools/vrf/Source2Viewer-CLI
 
