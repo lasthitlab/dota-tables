@@ -23,8 +23,11 @@ Python standard library, with no third-party runtime dependencies.
 | 7.42a | 6995–6999 | B (`6997`) | `7fc24ff13fcbe684` |
 | 7.42a (Dark Carnival) | 7001–7005 | C (`7010`) | `7fc24ff13fcbe684` |
 | 7.42a (Dark Carnival) | 7006–7011 | C (`7010`) | `bb596a9cfe0ccd13` |
+| later builds | 7013–7023 | D (`7023`) | `5676956ce31bae0a` |
 
-Builds 6980–6999 and 7001–7005 share the 2394-tree map (`7fc24ff1...`); builds 7006–7011 ship `bb596a9c...` (2396 trees).
+Builds 6980–6999 and 7001–7005 share the 2394-tree map (`7fc24ff1...`); builds 7006–7011 ship `bb596a9c...` (2396 trees);
+builds 7013–7023 ship `5676956c...` (2405 trees). Set D and map `5676956c...` were added by the automatic build check
+(`.github/workflows/check-builds.yml`); MidDuel uses builds up to 7010 only.
 
 ## Usage
 
