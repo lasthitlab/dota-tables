@@ -45,6 +45,7 @@ class TablesTest(unittest.TestCase):
         self.assertEqual(vocab.kv_set(6999), "B")
         self.assertEqual(vocab.kv_set(7001), "C")
         self.assertEqual(vocab.kv_set(7010), "C")
+        self.assertEqual(vocab.kv_set(7023), "D")
         next_build = max(hi for _, _, hi in vocab.KVS) + 1  # first build past the shipped range
         for b in (6994, 7000, next_build):
             with self.assertRaises(ValueError):

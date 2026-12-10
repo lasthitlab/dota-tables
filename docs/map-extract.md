@@ -135,7 +135,8 @@ more records at the file's end that are no tree entity.
 | builds | archive sha256 | directory |
 |---|---|---|
 | 6980–6993, 6995–6999, 7001–7005 | `7fc24ff13fcbe6840e5b9d76beb23f681368ecd2aa8b32a1e31e3cda959bd304` | `maps/7fc24ff13fcbe684/` |
-| 7006-7011 | `bb596a9cfe0ccd135244dfa6f253f2a75fd768e474ac34c99865cccb7e5eab49` | `maps/bb596a9cfe0ccd13/` |
+| 7006–7011 | `bb596a9cfe0ccd135244dfa6f253f2a75fd768e474ac34c99865cccb7e5eab49` | `maps/bb596a9cfe0ccd13/` |
+| 7013–7023 | `5676956ce31bae0a6041dd3fc85cc43d2120e077933c77e047fd888e5223f63c` | `maps/5676956ce31bae0a/` (build 7023, 2405 trees; VRF 20.1) |
 
 The archive `7fc24ff1...` was read from builds 6987 and 6997 (identical sha256, 2394 trees); builds 6998-6999 keep the same manifest hash, and builds 7001-7005 match its 2394 tree bits by replay evidence (on 7001 and 7005 replays: 2394 standing bits 0-2393, cut trees with bit >= 348 within 400 u of a hero: 32/37 and 86/94 on `7fc24ff1` vs 4/37 and 2/94 on `bb596a9c`). The archive `bb596a9c...` was read from build 7010 (2396 trees, bit 348+ shifted, 41 blocker cells changed; same manifest hash across 7006-7010). Builds 6980-6986 were not available as archives; their
 replays show the same map. Checked on one replay of build 6984 and three of 6986 against three of 6992:
