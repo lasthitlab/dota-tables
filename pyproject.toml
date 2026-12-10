@@ -10,6 +10,7 @@ dependencies = []
 
 [project.optional-dependencies]
 test = ["pytest"]
+map = ["numpy"]          # scripts/map_extract.py, scripts/fow_pack.py
 
 [build-system]
 requires = ["hatchling"]

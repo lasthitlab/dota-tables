@@ -1,6 +1,6 @@
 # Extracting the map data from `dota.vpk`
 
-`scripts/map_extract.py` builds the two map-derived inputs ([inputs.md](inputs.md)) from the game's map archive,
+`scripts/map_extract.py` builds the two map-derived inputs (dota-parse's [inputs.md](https://github.com/lasthitlab/dota-parse/blob/main/docs/inputs.md)) from the game's map archive,
 `game/dota/maps/dota.vpk`: the fog-of-war map files (packed by `scripts/fow_pack.py` into the parser's fog file) and the
 ground-height grid. Every value comes from a file in the archive by the rules below, except the level offset
 (section 4), a constant the archive does not store. `maps/<id>/` ships the result for the supported builds.
@@ -28,7 +28,7 @@ python scripts/map_extract.py --vpk GAME/game/dota/maps/dota.vpk --vrf Source2Vi
   or newer: older versions fail on their entity lumps and physics model. The shipped data was extracted with VRF 20.1
   (20.1.7467+9e2e6c7f).
 - `--work` keeps the unpacked and decompiled files (about 50 MB); by default they go to a temporary directory.
-- Python needs only numpy.
+- Python needs only numpy (`uv sync --extra map`).
 
 ## 2. The files it reads
 
@@ -115,10 +115,10 @@ more records at the file's end that are no tree entity.
 | `blocker_grid.bin` | uint8 `[296 * 296]` (section 4) |
 | `tree_bit_to_cell.json` | `[{"bit", "gx", "gy"}]` (section 5) |
 | `runes.json` | `{"power": [top, bottom], "bounty": [top, bottom]}`: the origins `[x, y, z]` of the parent lump's `dota_item_rune_spawner_powerup` and `dota_item_rune_spawner_bounty` entities, each kind ordered by its `runeposition` key (`top`, then `bot`); one of each is required |
-| `ground.json` | `{"origin": -9472, "step": 64, "cells": 296, "rows": ...}`: `rows[gy][gx]` is the height cache's ground height, rounded to an integer, at the cell corner `(-9472 + 64 gx, -9472 + 64 gy)` (section 3; [inputs.md](inputs.md#2-the-ground-height-grid)) |
+| `ground.json` | `{"origin": -9472, "step": 64, "cells": 296, "rows": ...}`: `rows[gy][gx]` is the height cache's ground height, rounded to an integer, at the cell corner `(-9472 + 64 gx, -9472 + 64 gy)` (section 3; [inputs.md](https://github.com/lasthitlab/dota-parse/blob/main/docs/inputs.md#2-the-ground-height-grid)) |
 | `meta.json` | The archive's sha256, the VRF version, the grid, the constants (level offset 96, tolerance 0.01, the step height and where it comes from), the rules as text, and counts: trees per lump, `.trm` agreement, blocker nodes and cells, the meshes and which are used, cells without collision surface, the height cache vs the surface at the ground grid's points, the flag histogram, the rune spawners |
 
-`python scripts/fow_pack.py OUT FOW.bin` packs `blocker_grid.bin`, `tree_bit_to_cell.json` and `runes.json` into the parser's fog file ([inputs.md](inputs.md)).
+`python scripts/fow_pack.py OUT FOW.bin` packs `blocker_grid.bin`, `tree_bit_to_cell.json` and `runes.json` into the parser's fog file ([inputs.md](https://github.com/lasthitlab/dota-parse/blob/main/docs/inputs.md#1-the-fog-of-war-map-file)).
 
 ## 7. The shipped map data
 
@@ -134,8 +134,8 @@ more records at the file's end that are no tree entity.
 
 | builds | archive sha256 | directory |
 |---|---|---|
-| 6980-6993, 6995-6999, 7001-7005 | `7fc24ff13fcbe6840e5b9d76beb23f681368ecd2aa8b32a1e31e3cda959bd304` | `maps/7fc24ff13fcbe684/` |
-| 7006-7010 | `bb596a9cfe0ccd135244dfa6f253f2a75fd768e474ac34c99865cccb7e5eab49` | `maps/bb596a9cfe0ccd13/` |
+| 6980–6993, 6995–6999, 7001–7005 | `7fc24ff13fcbe6840e5b9d76beb23f681368ecd2aa8b32a1e31e3cda959bd304` | `maps/7fc24ff13fcbe684/` |
+| 7006-7011 | `bb596a9cfe0ccd135244dfa6f253f2a75fd768e474ac34c99865cccb7e5eab49` | `maps/bb596a9cfe0ccd13/` |
 
 The archive `7fc24ff1...` was read from builds 6987 and 6997 (identical sha256, 2394 trees); builds 6998-6999 keep the same manifest hash, and builds 7001-7005 match its 2394 tree bits by replay evidence (on 7001 and 7005 replays: 2394 standing bits 0-2393, cut trees with bit >= 348 within 400 u of a hero: 32/37 and 86/94 on `7fc24ff1` vs 4/37 and 2/94 on `bb596a9c`). The archive `bb596a9c...` was read from build 7010 (2396 trees, bit 348+ shifted, 41 blocker cells changed; same manifest hash across 7006-7010). Builds 6980-6986 were not available as archives; their
 replays show the same map. Checked on one replay of build 6984 and three of 6986 against three of 6992:

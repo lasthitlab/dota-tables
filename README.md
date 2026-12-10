@@ -1,8 +1,8 @@
 # dota-tables
 
 Versioned Dota 2 game data shared across `dota-parse`, `dota-bc-bot` and `dota-workshop`: frozen id vocabularies,
-per-build KeyValues tables, and VPK-derived map data (fog-of-war grid, rune spawners, ground heights). Pure Python
-standard library with zero third-party runtime dependencies.
+per-build KeyValues tables, and VPK-derived map data (fog-of-war grid, rune spawners, ground heights). The package is pure
+Python standard library, with no third-party runtime dependencies.
 
 ## Contents
 
@@ -29,9 +29,12 @@ Builds 6980–6999 and 7001–7005 share the 2394-tree map (`7fc24ff1...`); buil
 ## Usage
 
 ```bash
-pip install -e .
-python -m unittest discover -s tests
+uv sync --extra test
+uv run pytest tests                       # or: python -m unittest discover -s tests
 ```
+
+Other projects depend on it by git URL, e.g. `dotatables @ git+https://github.com/lasthitlab/dota-tables@<commit>`.
+The map extraction scripts need numpy (`uv sync --extra map`).
 
 Regenerate KV tables from GameTracking-Dota2 (cached in `~/.cache/dotatables/npc` or `$DOTATABLES_NPC_CACHE`):
 
@@ -40,8 +43,20 @@ python scripts/update_tables.py
 python scripts/update_tables.py --offline
 ```
 
-## License
+## License and game data
 
-MIT License ([LICENSE](LICENSE)). Third-party notices in [THIRD_PARTY.md](THIRD_PARTY.md).
+The code (`dotatables/*.py`, `scripts/`, `tests/`) is under the MIT License ([LICENSE](LICENSE)).
+
+The data files under `dotatables/tables/` and `dotatables/maps/` are derived from Dota 2's game files (via
+GameTracking-Dota2 and `dota.vpk`; [THIRD_PARTY.md](THIRD_PARTY.md)). They are not covered by the MIT License: the
+underlying game data belongs to Valve Corporation, and they are provided only so that the dependent projects can
+reproduce their results, with no claim of ownership. If you are a rights holder and want something removed, email
+[lasthitlab@proton.me](mailto:lasthitlab@proton.me).
 
 Dota 2 is a trademark of Valve Corporation. This project is not affiliated with or endorsed by Valve.
+
+## Citation and contact
+
+dota-tables supports the [MidDuel](https://huggingface.co/datasets/lasthitlab/MidDuel) dataset and
+[dota-bc-bot](https://github.com/lasthitlab/dota-bc-bot); please cite MidDuel (its dataset card gives the BibTeX).
+Questions and bug reports: open an issue, or email [lasthitlab@proton.me](mailto:lasthitlab@proton.me).

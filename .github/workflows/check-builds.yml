@@ -1,8 +1,8 @@
 name: Check Dota 2 builds
 
+# Run by hand (Actions > Check Dota 2 builds > Run workflow). The daily schedule is off: the map step needs a
+# Source2Viewer-CLI that can read the newest dota.vpk.
 on:
-  schedule:
-    - cron: "0 6 * * *" # daily at 06:00 UTC
   workflow_dispatch:
 
 permissions:
