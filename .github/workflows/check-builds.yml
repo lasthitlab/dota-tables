@@ -1,8 +1,8 @@
 name: Check Dota 2 builds
 
-# Run by hand (Actions > Check Dota 2 builds > Run workflow). The daily schedule is off: the map step needs a
-# Source2Viewer-CLI that can read the newest dota.vpk.
 on:
+  schedule:
+    - cron: "0 6 * * *" # daily at 06:00 UTC
   workflow_dispatch:
 
 permissions:
@@ -38,17 +38,17 @@ jobs:
 
       - name: Download dota.vpk & Source2Viewer-CLI (only when map changed)
         if: steps.check.outputs.map_changed == 'true'
+        env:
+          STEAM_REFRESH_TOKEN: ${{ secrets.STEAM_REFRESH_TOKEN }}
         run: |
           pip install -q numpy
           mkdir -p /tmp/tools
-          # DepotDownloader (Linux x64) to fetch only game/dota/maps/dota.vpk anonymously from depot 373301
-          DD_URL=$(curl -sL https://api.github.com/repos/SteamRE/DepotDownloader/releases/latest \
-            | python -c "import sys,json; print(next(a['browser_download_url'] for a in json.load(sys.stdin)['assets'] if 'linux-x64' in a['name']))")
-          curl -sL "$DD_URL" -o /tmp/tools/dd.zip
-          unzip -q /tmp/tools/dd.zip -d /tmp/tools/dd
-          chmod +x /tmp/tools/dd/DepotDownloader
-          echo "game/dota/maps/dota.vpk" > /tmp/tools/filelist.txt
-          /tmp/tools/dd/DepotDownloader -app 570 -depot 373301 -filelist /tmp/tools/filelist.txt -dir /tmp/tools/dota
+          # game/dota/maps/dota.vpk from depot 373301: anonymous logins cannot read the game's depots, so this logs on
+          # with a Steam account's refresh token (repository secret STEAM_REFRESH_TOKEN)
+          mkdir -p /tmp/tools/dota/game/dota/maps /tmp/tools/node
+          cp scripts/fetch_vpk.mjs /tmp/tools/node/
+          (cd /tmp/tools/node && npm install --silent --no-audit --no-fund steam-user@5.3.0)
+          node /tmp/tools/node/fetch_vpk.mjs /tmp/tools/dota/game/dota/maps/dota.vpk
 
           # Source2Viewer-CLI (Linux x64)
           VRF_URL=$(curl -sL https://api.github.com/repos/ValveResourceFormat/ValveResourceFormat/releases/latest \
