@@ -19,7 +19,7 @@ MAPS = (
     ("7fc24ff13fcbe684", 6995, 6999),  # 7.42a
     ("7fc24ff13fcbe684", 7001, 7005),  # Dark Carnival, by replay tree-bit evidence
     ("bb596a9cfe0ccd13", 7006, 7011),  # Dark Carnival, 2396 trees (bit 348+ shifted)
-    ("5676956ce31bae0a", 7013, 7023),
+    ("5676956ce31bae0a", 7013, 7026),
 )
 FOW, GROUND = "fow.bin.gz", "ground.json.gz"
 
