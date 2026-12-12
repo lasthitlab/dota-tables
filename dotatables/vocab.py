@@ -38,7 +38,7 @@ EFFECTS = {
 
 # static KV set of a game build: (set, first build, last build)
 # A = 7.42, B = 7.42a, C = 7.42a + Dark Carnival
-KVS = (("A", 6980, 6993), ("B", 6995, 6999), ("C", 7001, 7011), ("D", 7013, 7023))
+KVS = (("A", 6980, 6993), ("B", 6995, 6999), ("C", 7001, 7011), ("D", 7013, 7029))
 KV_BUILD = {"A": "6987", "B": "6997", "C": "7010", "D": "7023"}  # build whose KV files define each set
 CREEP_ROW = {"m": "melee", "r": "ranged", "s": "siege"}
 
