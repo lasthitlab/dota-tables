@@ -38,7 +38,8 @@ RAW = "https://raw.githubusercontent.com/" + REPO + "/{sha}/game/dota/pak01_dir/
 BUILDS = {"6987": "187933a057569d5d04fca9778b3ea68abea53b4f",
           "6997": "779b862944daee39901a2a656867668eab44dc43",
           "7010": "339707f3ca903ad033caa4aa2775e3180686802e",
-          "7023": "1a22075c2b5392332161d2ba95e0580f3cff2ca6"}
+          "7023": "1a22075c2b5392332161d2ba95e0580f3cff2ca6",
+          "7052": "e191b762894441f1742a056d0c7ea36ea74cc3f0"}
 CLIP = 3.0  # a model input is min(value / scale, CLIP): e.g. a global cast range 999999, a 3000 s duration
 
 
